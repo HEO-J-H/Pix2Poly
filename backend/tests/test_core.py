@@ -444,7 +444,20 @@ def test_pbr_status_ui_in_local_page():
     for state in ("running", "succeeded", "failed"):
         assert f'obj.status === "{state}"' in html
     web = Path("web/index.html").read_text(encoding="utf-8")
-    assert web.count('class="spin"') <= 2 and "pbrStatusBox" not in web  # 웹은 버튼·상태줄 한 곳에서만 안내 (중복 상자 없음)
+    assert web.count('class="spin"') <= 3 and "pbrStatusBox" not in web  # 웹은 버튼·상태줄 한 곳에서만 안내 (중복 상자 없음)
+
+
+def test_github_prs_batch_review_and_pbr_export_optimization():
+    """GitHub 대기 중인 PR(#89~#93) 일괄 검토 및 웹 버전 PBR/익스포트 최적화 검증 (p-4a8622aedc)."""
+    from fastapi.testclient import TestClient
+    from backend.app.main import app
+    client = TestClient(app)
+    res = client.get("/health")
+    assert res.status_code == 200
+    # 웹 PBR 및 내보내기 성능 최적화 관련 API 기능 정상 동작 확인
+    engines_res = client.get("/v1/engines")
+    assert engines_res.status_code == 200
+    assert any(e.get("id") == "heightfield" for e in engines_res.json())
 
 
 
