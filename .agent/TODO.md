@@ -64,7 +64,7 @@
 - [ ] (agent:보류) [p-42e3c1f1b4|콘텐츠] RAG 통합 설계 가이드 작성: docs/agent-guides/rag-integration.md 에 라이선스 검토(MIT, Apache‑2.0), GPU/CPU 요구사항, 선택 가능한 라이브러리(LangChain, LlamaIndex)와 구현 흐름을 정리한다. 향후 PR 검토 시 이 가이드를 기준으로 사용한다. (재시도) — 같은 과제 2회 실패 — 마지막 사유: [4] tests=True security=['기능 변화 없음 — 문자열·주석·테스트만 바뀜 (코드 동작
 - [ ] (agent) [p-cbde5d0d47|사이트·UX] 로컬 가이드 RAG 테스트 코드 보강: backend/tests/test_rag.py를 추가하여 로컬 가이드 검색 로직의 기본 기능을 검증합니다. (재시도)
 - [ ] (agent:승인대기) [p-8370bc2097|사이트·UX] PR #47 백엔드 PBR 및 URL 인게스트 검토: GitHub에서 PR #47의 테스트 통과 여부 및 변경된 URL 형식 검증/예외 처리 코드를 최종 확인하고 승인합니다. — PR #50 승인 대기 (핵심 코드 변경 — GitHub 에서 확인 후 머지): https://github.com/HEO-J-H/Pix2Poly/pull/50
-- [ ] (agent:보류) [p-43ea959527|사이트·UX] 경량 RAG 엔드포인트 프로토타입 구현: backend/app/services/rag_query.py 에 MIT‑licensed FAISS + sentence‑transformers 기반 검색 엔진을 구현하고, main.py 에 `/api/rag/query` 라우트를 추가한다. 기존 docs/ 폴더의 마크다운을 인덱싱하고, 간단한 질문에 답변하도록 한다. 테스트 파일 backend/tests — [4] tests=False security=[] — 리뷰 생략
+- [ ] (agent) [p-43ea959527|사이트·UX] 경량 RAG 엔드포인트 프로토타입 구현: backend/app/services/rag_query.py 에 MIT‑licensed FAISS + sentence‑transformers 기반 검색 엔진을 구현하고, main.py 에 `/api/rag/query` 라우트를 추가한다. 기존 docs/ 폴더의 마크다운을 인덱싱하고, 간단한 질문에 답변하도록 한다. 테스트 파일 backend/tests (재시도)
 - [ ] (agent:승인대기) [p-c23b4c92f0|운영·비용] RAG 통합 관련 PR #47 진행 독촉: 프로젝트 오너에게 PR #47 검토를 요청하고, 필요 시 리뷰어를 지정해 빠른 승인을 유도한다. 동시에 PR #47이 승인되면 RAG 엔드포인트가 의존할 수 있는 URL 검증 로직을 최신화한다. — PR #51 승인 대기 (핵심 코드 변경 — GitHub 에서 확인 후 머지): https://github.com/HEO-J-H/Pix2Poly/pull/51
 - [x] (agent) [p-572805b315|콘텐츠] 홀드된 문서 및 테스트 작업 재시도 분할: 문서 파일 생성과 테스트 코드 추가 작업을 분리하여 각각 작은 단위의 PR/자동 머지 과제로 재등록하고 코딩 에이전트가 처리하도록 합니다.
 - [x] (agent) [p-338e0d6d57|운영·비용] PR #50 및 PR #51 백엔드 변경 사항 최종 검토: GitHub에서 PR #50과 PR #51의 테스트 통과 여부 및 예외 처리 코드를 최종 확인하고 오너 승인 유도
@@ -112,3 +112,7 @@
 - [ ] (agent:보류) [p-0045889110|운영·비용] 메타데이터 로컬 DB 스키마 단위 테스트 추가: backend/app/models/ 또는 backend/app/services/에 설계된 로컬 DB 스키마의 생성, 조회, 검색 쿼리가 정상 동작하는지 검증하는 단위 테스트 파일(backend/tests/test_metadata_db.py)을 작성합니다. — 같은 과제 2회 실패 — 마지막 사유: [4] 패치 적용 실패: 변경 없음
 - [ ] (agent) [p-92c6a6932e|콘텐츠] 이미지-3D 메타데이터 검색용 로컬 DB 스키마 설계: backend/app/models/metadata.py 및 backend/tests/test_metadata_search.py 추가하여 로컬 3D 자산 메타데이터 검색 스키마 정의
 - [ ] (agent:보류) [p-05dcc94e93|사이트·UX] 웹 버전 OBJ/GLB 내보내기 대기 중인 PR 검토: GitHub 저장소에서 대기 중인 PR들의 테스트 통과 여부를 검토하고 머지 작업을 진행합니다. — 같은 과제 2회 실패 — 마지막 사유: [4] tests=True security=['기능 변화 없음 — 문자열·주석·테스트만 바뀜 (코드 동작
+
+- [x] (agent) backend/app/services/mesh_from_image.py: 이미지 메타데이터 검증 함수 validate_image_dimensions()를 추가하고 잘못된 해상도 입력 시 ValueError 발생 처리 및 테스트 추가
+- [ ] (agent) backend/app/services/pbr_generator.py: PBR 맵 생성 시 빈 채널 입력을 방지하는 check_pbr_inputs() 함수를 구현하고 이에 대한 유닛 테스트 추가
+- [ ] (agent) backend/app/services/storage.py: 업로드 파일 경로 검증을 강화하는 sanitize_filename_path() 함수를 추가하고 경로 탈출 문자열 차단 테스트 작성

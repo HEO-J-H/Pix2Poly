@@ -67,6 +67,12 @@ def heightfield_mesh(
     return mesh
 
 
+def validate_image_dimensions(width: int, height: int, min_size: int = 2) -> None:
+    """Validate that image dimensions meet minimum resolution requirements."""
+    if width < min_size or height < min_size:
+        raise ValueError(f"Image resolution too low: {width}x{height} (minimum {min_size}x{min_size} required)")
+
+
 def validate_image_input(image_path: Path, min_size: int = 2) -> None:
     """Validate that the image file exists, is non-empty, and meets resolution requirements."""
     if not image_path.exists() or image_path.stat().st_size == 0:
@@ -74,8 +80,7 @@ def validate_image_input(image_path: Path, min_size: int = 2) -> None:
     try:
         with Image.open(image_path) as img:
             w, h = img.size
-            if w < min_size or h < min_size:
-                raise ValueError(f"Image resolution too low: {w}x{h} (minimum {min_size}x{min_size} required)")
+            validate_image_dimensions(w, h, min_size=min_size)
     except Exception as e:
         if isinstance(e, ValueError):
             raise
