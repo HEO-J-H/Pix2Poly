@@ -111,3 +111,4 @@
 - [ ] (agent:보류) [p-b2a3baa9d4|운영·비용] 로컬 DB 메타데이터 테스트 파일 구현 재시도: backend/tests/test_metadata_db.py를 생성하여 로컬 DB 스키마 생성 및 검색 쿼리 검증 테스트 코드를 정확히 작성합니다. — 같은 과제 2회 실패 — 마지막 사유: [4] 패치 적용 실패: 변경 없음
 - [ ] (agent:보류) [p-0045889110|운영·비용] 메타데이터 로컬 DB 스키마 단위 테스트 추가: backend/app/models/ 또는 backend/app/services/에 설계된 로컬 DB 스키마의 생성, 조회, 검색 쿼리가 정상 동작하는지 검증하는 단위 테스트 파일(backend/tests/test_metadata_db.py)을 작성합니다. — 같은 과제 2회 실패 — 마지막 사유: [4] 패치 적용 실패: 변경 없음
 - [ ] (agent) [p-92c6a6932e|콘텐츠] 이미지-3D 메타데이터 검색용 로컬 DB 스키마 설계: backend/app/models/metadata.py 및 backend/tests/test_metadata_search.py 추가하여 로컬 3D 자산 메타데이터 검색 스키마 정의
+- [ ] (agent:보류) [p-05dcc94e93|사이트·UX] 웹 버전 OBJ/GLB 내보내기 대기 중인 PR 검토: GitHub 저장소에서 대기 중인 PR들의 테스트 통과 여부를 검토하고 머지 작업을 진행합니다. — 같은 과제 2회 실패 — 마지막 사유: [4] tests=True security=['기능 변화 없음 — 문자열·주석·테스트만 바뀜 (코드 동작
